@@ -1,0 +1,26 @@
+[package]
+name = "tracer-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+vtracer = { version = "=0.6.4", default-features = false }
+visioncortex = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Patched copy of visioncortex 0.8.10 (MIT OR Apache-2.0); see
+# vendor/visioncortex/PATCHES.md.
+[patch.crates-io]
+visioncortex = { path = "vendor/visioncortex" }
