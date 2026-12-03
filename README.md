@@ -3,6 +3,8 @@
 Convert images (PNG, JPG, WebP, GIF, BMP, AVIF) into vector files — **SVG, PDF, AI and EPS** — right in the browser.
 Nothing is uploaded: tracing runs locally in a Web Worker using WebAssembly.
 
+**Live app:** https://anakipp.github.io/images-to-vector/
+
 ## Features
 
 - **Color and black & white tracing** with [VTracer](https://github.com/visioncortex/vtracer), compiled to WebAssembly.
@@ -38,7 +40,14 @@ npm run test:e2e   # after `npm run build`: drives the app in Chromium (Playwrig
 ```
 
 The production build uses relative paths, so `dist/` can be hosted on any static host or sub-path
-(GitHub Pages, Netlify, Vercel, an S3 bucket, a plain folder).
+(GitHub Pages, Netlify, Vercel, an S3 bucket, a plain folder). `E2E_BASE=/images-to-vector/ npm run test:e2e`
+checks the build served under a sub-path, as on GitHub Pages.
+
+### Deployment (GitHub Pages)
+
+`.github/workflows/deploy-pages.yml` runs the unit tests, builds the site and publishes `dist/` to GitHub Pages on every
+push to `main` (or manually from the Actions tab). One-time setup: in the repository's
+**Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 
 ### Tracing engine (`tracer-wasm/`)
 

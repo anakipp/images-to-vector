@@ -9,9 +9,11 @@ import { unzipSync } from 'fflate'
 
 const OUT = 'test-output'
 const PORT = 4179
+// E2E_BASE=/images-to-vector/ serves the build under a sub-path, like GitHub Pages.
+const BASE = process.env.E2E_BASE ?? '/'
 mkdirSync(OUT, { recursive: true })
 
-const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort'], {
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort', '--base', BASE], {
   stdio: ['ignore', 'pipe', 'inherit'],
 })
 await new Promise((resolve, reject) => {
@@ -42,7 +44,7 @@ try {
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
   page.on('pageerror', (e) => errors.push(String(e)))
 
-  await page.goto(`http://localhost:${PORT}/`)
+  await page.goto(`http://localhost:${PORT}${BASE}`)
   await page.screenshot({ path: join(OUT, 'empty.png') })
 
   // Generate test images in the page: a photo-like scene, a logo with
@@ -204,7 +206,7 @@ try {
   // Phone layout.
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true })
   const mp = await phone.newPage()
-  await mp.goto(`http://localhost:${PORT}/`)
+  await mp.goto(`http://localhost:${PORT}${BASE}`)
   await mp.getByTestId('file-input').setInputFiles([
     { name: 'logo.png', mimeType: 'image/png', buffer: Buffer.from(images.logo) },
   ])
